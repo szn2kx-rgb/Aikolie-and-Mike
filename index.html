@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>劍獅。KOXINGA｜BARZ</title>
+<script>
+  (() => {
+    document.documentElement.classList.add("js");
+    try {
+      const saved = localStorage.getItem("koxinga-theme");
+      document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+    } catch (_) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+<style>
+  @property --reveal-radius{
+    syntax:"<length>";
+    inherits:true;
+    initial-value:0px;
+  }
+  :root{
+    color-scheme:dark;
+    --bg:#140c0b;
+    --paper:#1b1210;
+    --ink:#f4e8d6;
+    --muted:#b6a491;
+    --faint:#827062;
+    --line:rgba(246,226,197,.14);
+    --accent:#d06a59;
+    --accent-soft:rgba(168,50,38,.16);
+    --text-soft:#d8c9b6;
+    --accent-ink:#e8b4a6;
+    --hero-ink:#f7f2e9;
+    --image-bg:#0e0908;
+    --panel-hover:rgba(246,226,197,.045);
+    --shadow:rgba(0,0,0,.56);
+    --max:1100px;
+    --measure:34em;
+    --pad:clamp(20px,5vw,64px);
+    --serif:"Songti SC","Noto Serif TC","PMingLiU",serif;
+    --ease-ios:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+    --motion-fast:360ms;
+    --motion-base:560ms;
+    --motion-slow:760ms;
+  }
+  html[data-theme="light"]{
+    color-scheme:light;
+    --bg:#faf9f6;
+    --paper:#fffdf9;
+    --ink:#1a1a18;
+    --muted:#7c7b74;
+    --faint:#a6a49c;
+    --line:#e8e6df;
+    --accent:#a83226;
+    --accent-soft:#f3e9e6;
+    --text-soft:#3a3a36;
+    --accent-ink:#5b2a22;
+    --image-bg:#f1efe8;
+    --panel-hover:rgba(26,26,24,.035);
+    --shadow:rgba(44,30,24,.17);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{transition:background-color var(--motion-base) var(--ease-ios),color var(--motion-base) var(--ease-ios)}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","Microsoft JhengHei","微軟正黑體","PingFang SC","Noto Sans TC",sans-serif;
+    line-height:1.8;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+  ::view-transition-old(root),
+  ::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-old(root){z-index:1}
+  ::view-transition-new(root){z-index:2}
+
+  header{
+    position:absolute;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:24px var(--pad);color:var(--hero-ink);
+  }
+  .brand{font-size:14px;font-weight:600;letter-spacing:.18em}
+  .brand small{color:rgba(247,242,233,.62);font-weight:400;margin-left:.4em;letter-spacing:.08em}
+  .header-actions{display:flex;align-items:center;gap:clamp(16px,2.6vw,32px);min-width:0}
+  nav{display:flex;gap:clamp(16px,3vw,34px)}
+  nav a{position:relative;font-size:13px;letter-spacing:.14em;color:rgba(247,242,233,.82);transition:color var(--motion-fast) var(--ease-soft)}
+  nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;opacity:.65;transition:right var(--motion-base) var(--ease-ios)}
+  nav a:hover{color:#fff}
+  nav a:hover::after{right:0}
+  .theme-toggle{
+    appearance:none;flex:0 0 auto;height:34px;padding:0 13px;
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(247,242,233,.3);border-radius:999px;
+    background:rgba(20,12,11,.28);color:var(--hero-ink);
+    font:inherit;font-size:11px;letter-spacing:.15em;cursor:pointer;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    transition:background var(--motion-fast) var(--ease-soft),border-color var(--motion-fast) var(--ease-soft),transform var(--motion-base) var(--ease-ios),box-shadow var(--motion-base) var(--ease-ios);
+  }
+  .theme-toggle:hover{background:rgba(20,12,11,.5);border-color:rgba(247,242,233,.56)}
+  .theme-toggle:active{transform:scale(.94)}
+  .theme-toggle:hover{box-shadow:0 8px 24px -16px rgba(0,0,0,.75)}
+  .theme-icon{display:grid;place-items:center;width:14px;height:14px}
+  .theme-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .icon-sun{display:none}
+  html:not([data-theme="light"]) .icon-sun{display:block}
+  html:not([data-theme="light"]) .icon-moon{display:none}
+
+  .hero{
+    position:relative;min-height:max(1000px,100svh);padding:0;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#f7f2e9;overflow:hidden;
+    background:#0e0908;isolation:isolate;
+    --reveal-x:50%;--reveal-y:38%;--reveal-radius:0px;
+    transition:--reveal-radius 1500ms var(--ease-ios);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(16,9,8,.58) 0%,rgba(16,9,8,.12) 40%,rgba(16,9,8,.73) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    mix-blend-mode:soft-light;
+  }
+  .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .hero-media picture{position:absolute;inset:0;display:block}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center}
+  .hero-cover{
+    transform:scale(1.002);
+    filter:brightness(1) saturate(1);
+    transition:filter 1800ms var(--ease-ios),transform var(--motion-slow) var(--ease-ios);
+  }
+  .hero.is-eyes-lit .hero-cover{filter:brightness(1.1) saturate(1.1) contrast(1.015)}
+  .eye-lights{
+    position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+    mix-blend-mode:screen;
+    transition:opacity 1500ms var(--ease-ios);
+  }
+  .eye-aura{
+    position:absolute;display:block;border-radius:50%;width:clamp(58px,7.5vw,108px);aspect-ratio:1;
+    transform:translate(-50%,-50%) scale(.62);filter:blur(9px);
+    opacity:0;
+    background:radial-gradient(ellipse at center,rgba(255,238,173,.98) 0%,rgba(255,175,47,.72) 20%,rgba(255,83,0,.3) 48%,rgba(255,61,0,0) 76%);
+    transition:transform 1700ms var(--ease-ios),filter 1700ms var(--ease-ios),opacity 900ms var(--ease-ios);
+  }
+  .hero.is-eyes-lit .eye-lights{opacity:1}
+  .hero.is-eyes-lit .eye-aura{opacity:1;transform:translate(-50%,-50%) scale(1.18);filter:blur(6px)}
+  .hero.is-eyes-lit .eye-aura:nth-child(2){transition-delay:70ms}
+  .hero.is-eyes-lit .eye-lights::before,.hero.is-eyes-lit .eye-lights::after{
+    content:"";position:absolute;top:var(--eye-y);width:clamp(160px,20vw,290px);height:clamp(110px,13vw,180px);
+    transform:translate(-50%,-50%);pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(255,213,111,.2),rgba(255,118,31,.08) 38%,transparent 72%);
+    filter:blur(18px);animation:eyeBloom 2.8s var(--ease-soft) infinite alternate;
+  }
+  .hero.is-eyes-lit .eye-lights::before{left:var(--eye-left)}
+  .hero.is-eyes-lit .eye-lights::after{left:var(--eye-right);animation-delay:-1.1s}
+  .hero-talismans{
+    z-index:1;opacity:.92;
+    filter:drop-shadow(0 4px 9px rgba(10,4,3,.38)) brightness(1);
+    transform:scale(1.012) translate3d(0,0,0);
+    transition:opacity var(--motion-slow) var(--ease-ios),filter var(--motion-slow) var(--ease-ios),transform var(--motion-slow) var(--ease-ios);
+  }
+  .hero.is-part-active .hero-talismans{
+    opacity:1;filter:drop-shadow(0 6px 14px rgba(10,4,3,.48)) brightness(1.12) saturate(1.08);
+    transform:scale(1.018) translate3d(var(--tilt-x,0),var(--tilt-y,0),0);
+  }
+  .hero.is-revealing .hero-talismans,
+  .hero.is-revealed .hero-talismans,
+  .hero.is-resealing .hero-talismans{
+    -webkit-mask-image:radial-gradient(circle at var(--reveal-x) var(--reveal-y),transparent 0,transparent var(--reveal-radius),rgba(0,0,0,.05) calc(var(--reveal-radius) + 18px),rgba(0,0,0,.62) calc(var(--reveal-radius) + 96px),#000 calc(var(--reveal-radius) + 190px));
+    mask-image:radial-gradient(circle at var(--reveal-x) var(--reveal-y),transparent 0,transparent var(--reveal-radius),rgba(0,0,0,.05) calc(var(--reveal-radius) + 18px),rgba(0,0,0,.62) calc(var(--reveal-radius) + 96px),#000 calc(var(--reveal-radius) + 190px));
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  }
+  .hero.is-resealing{transition-duration:920ms}
+  .hero-inner{position:relative;z-index:2;padding:clamp(84px,11vh,116px) 24px clamp(58px,8vh,84px);max-width:760px;margin:0 auto;pointer-events:none;animation:heroSettle 1.2s var(--ease-ios) both}
+  .hero-inner a{pointer-events:auto}
+  .hero-title{width:min(430px,38vh,72vw);margin:0 auto;filter:drop-shadow(0 6px 22px rgba(0,0,0,.5))}
+  .hero-sub{margin-top:30px;font-size:clamp(15px,2vw,18px);letter-spacing:.34em;color:rgba(247,242,233,.9)}
+  .hero-line{margin-top:14px;font-size:clamp(15px,2vw,18px);letter-spacing:.12em;color:rgba(247,242,233,.72)}
+  .hero-cta{display:inline-block;margin-top:44px;padding:13px 34px;border:1px solid rgba(247,242,233,.7);border-radius:999px;font-size:13px;letter-spacing:.22em;color:#f7f2e9;transition:background var(--motion-base) var(--ease-ios),color var(--motion-base) var(--ease-ios),border-color var(--motion-base) var(--ease-ios),transform var(--motion-base) var(--ease-ios),box-shadow var(--motion-base) var(--ease-ios)}
+  .hero-cta:hover{background:#f7f2e9;color:#16100d;border-color:#f7f2e9;transform:translateY(-2px);box-shadow:0 14px 32px -22px rgba(0,0,0,.9)}
+  .hero-cta:active{transform:scale(.96)}
+  .hero-cta span{display:inline-block;transition:transform var(--motion-base) var(--ease-ios)}
+  .hero-cta:hover span{transform:translateY(3px)}
+  .hero-explore{
+    position:absolute;left:var(--pad);bottom:31px;z-index:4;pointer-events:none;
+    display:flex;align-items:center;gap:12px;color:rgba(247,242,233,.68);
+    font-size:11px;letter-spacing:.18em;text-shadow:0 1px 10px rgba(0,0,0,.65);
+    animation:hintFloat 3.8s var(--ease-soft) infinite;
+  }
+  .hero-explore::before{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+  .reveal-toggle{
+    position:absolute;right:var(--pad);bottom:25px;z-index:5;
+    appearance:none;display:inline-flex;align-items:center;gap:9px;
+    min-height:36px;padding:0 14px 0 7px;border:1px solid rgba(247,242,233,.3);border-radius:999px;
+    background:rgba(20,12,11,.32);color:rgba(247,242,233,.9);
+    font:inherit;font-size:10px;line-height:1;letter-spacing:.16em;cursor:pointer;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 34px -25px rgba(0,0,0,.9);
+    transition:background var(--motion-fast) var(--ease-soft),border-color var(--motion-fast) var(--ease-soft),color var(--motion-fast) var(--ease-soft),transform var(--motion-base) var(--ease-ios),box-shadow var(--motion-base) var(--ease-ios),opacity var(--motion-fast) var(--ease-soft);
+  }
+  .reveal-toggle:hover{background:rgba(20,12,11,.56);border-color:rgba(239,199,100,.62);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.06),0 16px 40px -26px rgba(0,0,0,.95)}
+  .reveal-toggle:active{transform:scale(.94)}
+  .reveal-mark{
+    display:grid;place-items:center;width:24px;height:24px;border:1px solid rgba(239,199,100,.42);border-radius:50%;
+    color:#f2ce82;font-family:var(--serif);font-size:12px;letter-spacing:0;
+    transition:background var(--motion-base) var(--ease-ios),color var(--motion-base) var(--ease-ios),box-shadow var(--motion-base) var(--ease-ios),transform var(--motion-base) var(--ease-ios);
+  }
+  .reveal-toggle[aria-pressed="true"] .reveal-mark{background:#e6bd68;color:#28140d;box-shadow:0 0 22px rgba(255,185,60,.56);transform:rotate(180deg)}
+  .reveal-toggle[aria-pressed="true"]{border-color:rgba(239,199,100,.5)}
+  .reveal-toggle.is-guided{animation:revealGuide 3s var(--ease-ios) both}
+  .reveal-spark{
+    position:absolute;z-index:4;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;
+    background:#fff2bd;box-shadow:0 0 0 1px rgba(255,220,124,.72),0 0 22px 6px rgba(255,175,43,.48);
+    animation:revealSpark 1300ms var(--ease-ios) both;
+  }
+  .body-hotspots{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .body-hotspot{
+    position:absolute;left:0;top:0;width:86px;height:86px;margin:-43px 0 0 -43px;
+    appearance:none;border:0;background:transparent;color:#f8e7bd;cursor:crosshair;pointer-events:auto;
+    display:grid;place-items:center;border-radius:50%;outline:none;
+  }
+  .hotspot-core{
+    position:relative;width:8px;height:8px;border-radius:50%;background:#efc764;
+    box-shadow:0 0 0 1px rgba(24,10,6,.65),0 0 16px rgba(239,199,100,.7);
+    opacity:.52;transition:transform var(--motion-base) var(--ease-ios),opacity var(--motion-fast) var(--ease-soft),box-shadow var(--motion-base) var(--ease-ios);
+  }
+  .hotspot-core::before,.hotspot-core::after{
+    content:"";position:absolute;left:50%;top:50%;border:1px solid rgba(239,199,100,.7);border-radius:50%;
+    transform:translate(-50%,-50%);opacity:0;transition:width var(--motion-base) var(--ease-ios),height var(--motion-base) var(--ease-ios),opacity var(--motion-fast) var(--ease-soft);
+  }
+  .body-hotspot:hover .hotspot-core,.body-hotspot:focus-visible .hotspot-core{opacity:1;transform:scale(1.35);box-shadow:0 0 0 1px rgba(24,10,6,.7),0 0 26px rgba(239,199,100,.9)}
+  .body-hotspot:hover .hotspot-core::before,.body-hotspot:focus-visible .hotspot-core::before{width:34px;height:34px;opacity:.72}
+  .body-hotspot:hover .hotspot-core::after,.body-hotspot:focus-visible .hotspot-core::after{width:58px;height:58px;opacity:.22}
+  .part-follower{
+    position:absolute;left:0;top:0;z-index:6;pointer-events:none;
+    min-width:140px;max-width:220px;padding:11px 13px 12px;border:1px solid rgba(246,226,197,.26);border-radius:14px;
+    background:rgba(20,12,11,.82);color:#f7f2e9;text-align:left;
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+    box-shadow:0 18px 46px -24px rgba(0,0,0,.9),inset 0 1px rgba(255,255,255,.05);
+    opacity:0;transform:translate3d(var(--fx,0),var(--fy,0),0) scale(.96);transform-origin:left top;
+    transition:opacity 180ms var(--ease-soft),transform 380ms var(--ease-ios);
+  }
+  .part-follower.is-visible{opacity:1;transform:translate3d(var(--fx,0),var(--fy,0),0) scale(1)}
+  .part-follower::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:2px;border-radius:2px;background:#d8ad56}
+  .part-follower small{display:block;margin-bottom:5px;color:#cfb07f;font-size:9px;line-height:1;letter-spacing:.22em}
+  .part-follower strong{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2;letter-spacing:.12em}
+  .part-follower em{display:block;margin-top:6px;color:rgba(247,242,233,.66);font-size:11px;font-style:normal;line-height:1.55;letter-spacing:.05em}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;color:rgba(247,242,233,.7);z-index:2}
+
+  @keyframes heroSettle{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes hintFloat{0%,100%{transform:translateY(0);opacity:.62}50%{transform:translateY(-4px);opacity:.92}}
+  @keyframes revealSpark{0%{opacity:.95;transform:scale(.35)}45%{opacity:.72}100%{opacity:0;transform:scale(13)}}
+  @keyframes revealGuide{0%,100%{box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 34px -25px rgba(0,0,0,.9)}45%{box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 0 5px rgba(239,199,100,.11),0 0 32px rgba(239,199,100,.2)}}
+  @keyframes eyeBloom{from{opacity:.58;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+
+  main{display:block}
+  section{padding:clamp(64px,10vh,120px) var(--pad);border-bottom:1px solid var(--line);background-color:var(--bg);transition:background-color .35s ease,border-color .35s ease}
+  .wrap{max-width:var(--max);margin:0 auto}
+
+  .sec-head{margin-bottom:clamp(34px,6vh,60px)}
+  .sec-index{font-family:var(--serif);font-size:13px;letter-spacing:.34em;color:var(--accent);margin-bottom:16px}
+  .sec-title{font-size:clamp(30px,5vw,52px);font-weight:600;line-height:1.18;letter-spacing:.04em}
+  .sec-sub{margin-top:12px;font-size:14px;letter-spacing:.1em;color:var(--muted)}
+
+  .lede{max-width:var(--measure);font-size:clamp(16px,2vw,18px);line-height:2;color:var(--ink)}
+  .lede + .lede{margin-top:1em}
+  .pull{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);line-height:1.6;letter-spacing:.04em;margin:clamp(28px,5vh,44px) 0;color:var(--ink)}
+  .pull em{font-style:normal;color:var(--accent)}
+
+  details{border-top:1px solid var(--line);max-width:760px}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;padding:22px 2px;font-size:16px;letter-spacing:.06em}
+  summary::-webkit-details-marker{display:none}
+  summary .n{font-family:var(--serif);color:var(--faint);font-size:13px;letter-spacing:.12em;min-width:2.2em}
+  summary .plus{margin-left:auto;color:var(--faint);font-size:20px;font-weight:300;transition:transform .3s}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .body{padding:4px 2px 30px 3.2em;max-width:var(--measure);font-size:15px;line-height:2;color:var(--text-soft)}
+
+  /* JavaScript 可用時，原生 details 也會有可反向播放的高度與柔焦動畫。 */
+  html.js details:not(.media-drawer) > .detail-reveal{
+    display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);
+    clip-path:inset(0 0 100% 0);
+    transition:
+      grid-template-rows var(--motion-slow) var(--ease-ios),
+      opacity var(--motion-base) var(--ease-soft),
+      transform var(--motion-slow) var(--ease-ios),
+      clip-path var(--motion-slow) var(--ease-ios);
+  }
+  html.js details:not(.media-drawer).is-open > .detail-reveal{
+    grid-template-rows:1fr;opacity:1;transform:none;clip-path:inset(0);
+  }
+  html.js .detail-reveal-inner{min-height:0;overflow:hidden}
+
+  .grid{display:grid;gap:18px}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  figure{margin:0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);background:var(--image-bg)}
+  figure figcaption{margin-top:10px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-align:center}
+  figure a{display:block;position:relative}
+  figure a::after{content:"";position:absolute;inset:0;border:1px solid transparent;transition:border-color .25s}
+  figure a:hover::after{border-color:var(--accent)}
+
+  .art-row{margin-top:clamp(34px,6vh,56px)}
+
+  /* 圖片不是平鋪，而是收在一道可展開的標題橫幅下。 */
+  .media-drawer{
+    counter-reset:media;max-width:none;
+    margin-top:clamp(38px,7vh,64px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    transition:border-color .35s ease;
+  }
+  .media-banner{
+    position:relative;cursor:pointer;list-style:none;
+    display:grid;grid-template-columns:minmax(0,1fr) auto 22px;
+    align-items:center;gap:clamp(14px,3vw,28px);
+    margin:0;padding:clamp(18px,3vw,26px) clamp(10px,2.4vw,20px);
+    border:0;background:transparent;
+    transition:background-color .3s ease,padding .3s ease;
+  }
+  .media-banner::-webkit-details-marker{display:none}
+  .media-banner::before{
+    content:"";position:absolute;left:0;top:50%;width:2px;height:0;
+    background:var(--accent);transform:translateY(-50%);
+    transition:height .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .media-banner:hover,.media-drawer[open] .media-banner{background:var(--panel-hover)}
+  .media-banner:hover::before,.media-drawer[open] .media-banner::before{height:58%}
+  .media-copy{display:flex;min-width:0;flex-direction:column;gap:7px}
+  .media-kicker{font-family:var(--serif);font-size:10px;line-height:1;letter-spacing:.3em;color:var(--faint)}
+  .media-title{font-size:clamp(16px,2.4vw,21px);font-weight:500;line-height:1.35;letter-spacing:.08em}
+  .media-meta{color:var(--muted);font-family:var(--serif);font-size:12px;line-height:1;letter-spacing:.08em;white-space:nowrap}
+  .media-meta small{font-family:inherit;font-size:10px;margin-left:.25em}
+  .media-banner .plus{margin-left:0;justify-self:end;color:var(--faint);font-size:20px;font-weight:300;line-height:1;transition:transform .35s ease,color .25s}
+  .media-banner:hover .plus{color:var(--accent)}
+  .media-drawer[open] .media-banner .plus{color:var(--accent);transform:rotate(45deg)}
+  .media-drawer[open] .media-banner{border-bottom:1px solid var(--line)}
+  .media-inner{width:min(100%,900px);margin:0 auto;padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,58px)}
+  .media-note{max-width:35em;margin:0 auto clamp(24px,4vw,34px);color:var(--muted);font-size:13px;line-height:1.9;letter-spacing:.08em;text-align:center}
+  .media-stream{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3.5vw,38px)}
+  .media-stream figure{position:relative;width:100%;margin:0;counter-increment:media}
+  .media-stream figure::before{
+    content:counter(media,decimal-leading-zero);position:absolute;top:12px;left:12px;z-index:2;
+    min-width:2.7em;padding:.45em .5em;border:1px solid rgba(247,242,233,.32);border-radius:2px;
+    background:rgba(14,9,8,.7);color:#f7f2e9;font-family:var(--serif);
+    font-size:9px;line-height:1;letter-spacing:.13em;text-align:center;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;
+  }
+  .media-stream figure img{
+    width:100%;border-color:var(--line);background:var(--image-bg);
+    box-shadow:0 24px 54px -42px var(--shadow);transition:border-color .25s,box-shadow .25s;
+  }
+  .media-stream figure:hover img{border-color:var(--accent);box-shadow:0 28px 62px -40px var(--shadow)}
+  .media-stream figcaption{margin-top:13px;padding-left:2px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-align:left}
+  .media-drawer[data-kind="reading"] .media-inner{width:min(100%,720px)}
+  .media-drawer[data-kind="reading"] .media-stream{gap:clamp(18px,2.5vw,26px)}
+  html.js .media-content{
+    display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-10px);
+    transition:
+      grid-template-rows var(--motion-slow) var(--ease-ios),
+      opacity var(--motion-base) var(--ease-soft),
+      transform var(--motion-slow) var(--ease-ios);
+    will-change:grid-template-rows,opacity,transform;
+  }
+  html.js .media-content > .media-inner{min-height:0;overflow:hidden}
+  html.js .media-drawer.is-open .media-content{grid-template-rows:1fr;opacity:1;transform:none}
+  html:not(.js) .media-content{animation:drawerReveal .48s var(--ease-ios) both}
+  html:not(.js) .media-drawer[open] .media-stream figure{animation:mediaItemIn .55s var(--ease-ios) both}
+  html.js .media-drawer.is-open .media-stream figure{animation:mediaItemIn .55s var(--ease-ios) both}
+  .media-drawer.is-open .media-stream figure:nth-child(2){animation-delay:.045s}
+  .media-drawer.is-open .media-stream figure:nth-child(3){animation-delay:.09s}
+  .media-drawer.is-open .media-stream figure:nth-child(4){animation-delay:.135s}
+  .media-drawer.is-open .media-stream figure:nth-child(5){animation-delay:.18s}
+  .media-drawer.is-open .media-stream figure:nth-child(6){animation-delay:.225s}
+  .media-drawer.is-open .media-stream figure:nth-child(n+7){animation-delay:.26s}
+  .media-drawer.is-open .media-banner::before{height:58%}
+
+  @keyframes drawerReveal{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes mediaItemIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  }
+
+  .doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,44px);max-width:820px;box-shadow:0 18px 50px -40px var(--shadow);transition:background-color .35s,border-color .35s}
+  .doc-note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:18px 22px;font-size:14px;line-height:1.9;color:var(--accent-ink);margin-bottom:24px;letter-spacing:.02em}
+  .doc-body p{margin:0 0 1.25em;font-size:15px;line-height:2;color:var(--text-soft)}
+  .doc-body h4{font-size:16px;margin:1.6em 0 .6em;letter-spacing:.06em}
+  .doc-body ul{list-style:none;margin:0 0 1.25em;padding:0}
+  .doc-body li{padding:6px 0 6px 1.4em;position:relative;font-size:14px;line-height:1.9;color:var(--text-soft)}
+  .doc-body li::before{content:"●";position:absolute;left:0;color:var(--accent);font-size:10px;top:.9em}
+  .doc-body .label{font-weight:600;color:var(--ink)}
+
+  .book-card{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:clamp(26px,4vw,40px);background:var(--paper);transition:background-color .35s,border-color .35s}
+  .book-meta .vol{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--accent)}
+  .book-meta h3{font-size:clamp(26px,4vw,40px);font-weight:600;letter-spacing:.05em;margin-top:8px}
+  .book-meta p{margin-top:14px;font-size:14px;line-height:1.9;color:var(--muted)}
+  .book-date{margin-top:18px;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+  .book-date b{color:var(--accent);font-weight:600;letter-spacing:.04em}
+  .buy-btn{display:inline-block;padding:13px 30px;border:1px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.16em;transition:background .25s,color .25s}
+  .buy-btn:hover{background:var(--ink);color:var(--bg)}
+  .socials{display:flex;gap:26px;flex-wrap:wrap}
+  .socials a{font-size:13px;letter-spacing:.12em;color:var(--muted);transition:color .25s}
+  .socials a:hover{color:var(--accent)}
+
+  footer{padding:40px var(--pad) 64px;color:var(--faint);font-size:12px;letter-spacing:.12em;text-align:center;background:var(--bg);transition:background-color .35s,color .35s}
+  footer .wrap{max-width:var(--max);margin:0 auto}
+  .back-top{display:inline-block;margin-bottom:24px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+  .back-top:hover{color:var(--accent)}
+
+  @media(max-width:760px){
+    header{padding:20px var(--pad);gap:9px}
+    .brand{font-size:13px;letter-spacing:.14em}
+    .brand small{display:none}
+    .header-actions{gap:9px;max-width:calc(100vw - 148px)}
+    nav{gap:8px}
+    nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{font-size:11px;letter-spacing:.02em}
+    nav a{white-space:nowrap}
+    .theme-toggle{width:34px;padding:0;justify-content:center}
+    .theme-label{display:none}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    details .body{padding-left:.4em}
+    .book-card{flex-direction:column;align-items:flex-start}
+    .media-drawer{margin-top:42px}
+    .media-banner{grid-template-columns:minmax(0,1fr) auto 20px;gap:10px;padding:17px 6px}
+    .media-kicker{font-size:9px;letter-spacing:.24em}
+    .media-title{font-size:16px;letter-spacing:.05em}
+    .media-meta{font-size:11px}
+    .media-inner{padding:24px 0 36px}
+    .media-note{text-align:left}
+    .media-stream{gap:20px}
+    .media-stream figure::before{top:9px;left:9px}
+    .media-stream figcaption{text-align:center;padding-left:0}
+    .body-hotspots,.part-follower,.hero-explore{display:none}
+    .reveal-toggle{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));padding-right:11px;letter-spacing:.11em}
+    .reveal-toggle.is-out{opacity:0;pointer-events:none;transform:translateY(12px) scale(.94)}
+  }
+  @media(max-height:820px) and (min-width:761px){
+    header{padding:16px clamp(20px,3vw,42px)}
+    .hero{min-height:100svh}
+    .hero-inner{padding:64px 24px 44px}
+    .hero-title{width:min(320px,42vh,48vw)}
+    .hero-sub{margin-top:16px;font-size:13px;letter-spacing:.24em}
+    .hero-line{margin-top:7px;font-size:13px;letter-spacing:.08em}
+    .hero-cta{margin-top:18px;padding:10px 26px;font-size:12px}
+    .reveal-toggle{right:24px;bottom:18px}
+    .hero-explore{bottom:22px}
+    .scroll-hint{bottom:22px}
+  }
+  @media(max-height:560px) and (min-width:600px){
+    header{padding:12px 20px;gap:10px}
+    .brand{font-size:11px;letter-spacing:.13em}
+    .brand small{display:none}
+    .header-actions{gap:14px;max-width:none}
+    nav{gap:13px}
+    nav a{font-size:10px;letter-spacing:.05em;white-space:nowrap}
+    .theme-toggle{height:30px;padding:0 10px}
+    .theme-label{display:none}
+    .hero{min-height:100svh}
+    .hero-inner{padding:38px 20px 24px}
+    .hero-title{width:min(170px,40vh,30vw)}
+    .hero-sub{margin-top:8px;font-size:11px;letter-spacing:.18em}
+    .hero-line{margin-top:3px;font-size:10px;letter-spacing:.04em}
+    .hero-cta{margin-top:9px;padding:6px 18px;font-size:10px;letter-spacing:.12em}
+    .hero-explore,.scroll-hint{display:none}
+    .hero-talismans{opacity:.9}
+    .reveal-toggle{right:14px;bottom:12px;min-height:30px;font-size:9px;padding:0 10px 0 4px}
+    .reveal-mark{width:21px;height:21px;font-size:10px}
+    .eye-aura{width:56px}
+  }
+  @media(hover:none),(pointer:coarse){
+    .body-hotspots,.part-follower,.hero-explore{display:none}
+    .reveal-toggle{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom))}
+    .reveal-toggle.is-out{opacity:0;pointer-events:none;transform:translateY(12px) scale(.94)}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <a class="brand" href="#top">BARZ<small>漫畫作品</small></a>
+  <div class="header-actions">
+    <nav>
+      <a href="#story">故事</a>
+      <a href="#incident">劍獅</a>
+      <a href="#preview">試閱</a>
+      <a href="#armor">十年史</a>
+      <a href="#book">出版消息</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="切換至淺色模式" aria-pressed="true">
+      <span class="theme-icon" aria-hidden="true">
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"></path></svg>
+      </span>
+      <span class="theme-label">淺色</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <picture><img class="hero-cover" src="assets/art/cover.jpg" alt="" /></picture>
+    <img class="hero-talismans" src="assets/art/seal.png" alt="" />
+    <div class="eye-lights">
+      <span class="eye-aura" data-eye-x=".315" data-eye-y=".186"></span>
+      <span class="eye-aura" data-eye-x=".397" data-eye-y=".186"></span>
+    </div>
+  </div>
+  <div class="body-hotspots" role="group" aria-label="人物部位互動">
+    <button class="body-hotspot" type="button" data-img-x=".320" data-img-y=".263" data-index="01" data-name="金瞳" data-note="被黑丹改寫的目光"><span class="hotspot-core"></span><span class="sr-only">探索人物部位：金瞳</span></button>
+    <button class="body-hotspot" type="button" data-img-x=".327" data-img-y=".328" data-index="02" data-name="朱唇" data-note="神話張口，吞下歷史"><span class="hotspot-core"></span><span class="sr-only">探索人物部位：朱唇</span></button>
+    <button class="body-hotspot" type="button" data-img-x=".304" data-img-y=".182" data-index="03" data-name="銀髮" data-note="如潮汐般翻湧的白"><span class="hotspot-core"></span><span class="sr-only">探索人物部位：銀髮</span></button>
+    <button class="body-hotspot" type="button" data-img-x=".439" data-img-y=".745" data-index="04" data-name="指尖" data-note="指向尚未寫完的命運"><span class="hotspot-core"></span><span class="sr-only">探索人物部位：指尖</span></button>
+    <button class="body-hotspot" type="button" data-img-x=".537" data-img-y=".582" data-index="05" data-name="紅衣" data-note="以王朝之名披上的顏色"><span class="hotspot-core"></span><span class="sr-only">探索人物部位：紅衣</span></button>
+  </div>
+  <div class="part-follower" aria-hidden="true">
+    <small>部位 01</small>
+    <strong>金瞳</strong>
+    <em>被黑丹改寫的目光</em>
+  </div>
+  <p class="hero-explore">移動游標 · 感應人物</p>
+  <div class="hero-inner">
+    <img class="hero-title" src="assets/art/title.png" alt="劍獅。KOXINGA 卷之一｜BARZ" />
+    <p class="hero-sub">卷之一・錯誤的神話</p>
+    <p class="hero-line">鄭成功的故事，從他死去的那一天開始。</p>
+    <a class="hero-cta" href="#preview" data-open-preview>試閱序章</a>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+  <button class="reveal-toggle" type="button" aria-pressed="false" aria-label="开启解符互动">
+    <span class="reveal-mark" aria-hidden="true">符</span>
+    <span class="reveal-label">解符</span>
+  </button>
+</section>
+
+<main>
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">壹</div>
+        <h2 class="sec-title">劍獅。KOXINGA</h2>
+        <p class="sec-sub">2026 年劍獅系列全新作品</p>
+      </div>
+      <p class="pull"><em>歷史留不住真相，</em>到達未來的，只有神話。</p>
+      <p class="lede">西元 1661 年，明永曆十五年。鄭成功率領大軍橫渡台灣海峽，攻打盤踞南部近四十年的荷蘭東印度公司。最後荷蘭人投降，鄭成功驅逐外敵、在台灣建立政權，成了後世傳頌的民族英雄——「KOXINGA」，「國姓爺」。至少，歷史是這麼寫的。但在這段歷史的背面，其實還藏著另一個從未被記錄下來的王朝——一個靠著超自然力量統治、把神話變成現實的帝國。它真正的名字，叫做「劍獅王朝」。</p>
+
+      <div class="art-row" style="margin-bottom:8px">
+        <details>
+          <summary><span class="n">01</span>被遺忘的王朝<span class="plus">＋</span></summary>
+          <div class="body">十七世紀的東亞，是個戰亂與巨變交織的時代。明朝滅亡、清軍入關，無數流亡者與明朝殘軍在東南沿海求生；與此同時，歐洲的商船、傳教士與武裝商隊，也在不斷改寫這片海域的版圖。在這樣的大時代下，鄭成功來到了台灣。但鮮為人知的是，他手下的大軍並不全是普通人。透過一種名叫「黑丹」的神祕物質，人類能夠突破肉體極限，化身為戰力驚人的異形戰士——「劍獅」。他們是王朝最強的武力，也是撐起整個政權的根基。不過，力量需要代價。黑丹在賦予神力的同時，也會一步步吞噬人性，把人變成失控的怪物。為了壓制這股力量，王朝建立起嚴密的軍制，並靠著明朝皇室傳下來的神祕寶劍，在「人」與「異形」之間維持著脆弱的平衡。</div>
+        </details>
+        <details>
+          <summary><span class="n">02</span>二十年後的台灣<span class="plus">＋</span></summary>
+          <div class="body">西元 1681 年，距離鄭成功登陸台灣已經過了二十年。當年的戰火早已平息，開國英雄也已不在人世。在這片由劍獅統治的土地上，人們照常建城、生活，試圖在充滿異常力量的世界裡，過著再平凡不過的日子。但表面的平靜底下，暗潮早已洶湧。黑丹的代價、王朝內部的權力傾軋，以及長年被刻意掩蓋的歷史，都在這座島嶼上留下了抹不去的陰影。就在這個節骨眼上，一個少年甦醒。他身上藏著難以解釋的祕密，而他的到來，也讓某些本該隨著鄭成功之死而落幕的故事，再次轉動了起來。隨著少年走進這座腐朽的王朝，他也一步步揭開了這個國度的真面目。時代夾縫中的人們，全都無可避免地被捲入了這場失控的命運漩渦。這不只是個講戰爭與英雄的故事，更是一群活在神話陰影下的人，該如何面對自己身分與命運的故事。</div>
+        </details>
+        <details>
+          <summary><span class="n">03</span>當歷史成為神話<span class="plus">＋</span></summary>
+          <div class="body">我們認識的鄭成功，是收復台灣的民族英雄；但在不同時代、不同人的眼裡，他可能是軍事統帥、海上霸主、外來敵人，甚至只是一個用來維繫政權的圖騰。當一個活生生的人慢慢變成傳說，他的故事會被改寫成什麼樣子？如果神話不再只是後人的想像，而是一種可以被製造、被利用，甚至強加在別人身上的力量——那麼所謂的英雄，究竟是「拯救世界的人」，還是「被神話所禁錮的人」？那些被歷史遺忘、被神話蓋過去的無名小卒，又該怎麼證明自己曾經活過？《劍獅。KOXINGA》以十七世紀的台灣為舞台，把真實歷史、民間傳說與黑暗奇幻揉進同一個世界。這裡有神祕的力量、令人畏懼的異形軍團、英雄與王朝，也有戰爭、信仰、謊言，以及不管歷史怎麼改寫，都無法輕易抹滅的人性。這是一段從鄭成功的死亡開始，關於台灣、歷史，以及神話如何誕生的故事。這個故事盡可能地偏離史實。只可惜，史實不太偏離本故事。</div>
+        </details>
+      </div>
+
+      <details class="media-drawer" data-kind="art">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">ARTWORK / 01</span>
+            <span class="media-title">故事世界觀圖像</span>
+          </span>
+          <span class="media-meta">02 <small>圖</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <div class="media-stream">
+              <figure><img src="assets/art/story-lion-army.jpg" alt="劍獅軍團與海上船隊" loading="lazy" /><figcaption>劍獅軍團與海上船隊</figcaption></figure>
+              <figure><img src="assets/art/story-lion-token.jpg" alt="手中的咬劍獅子圓牌" loading="lazy" /><figcaption>手中的咬劍獅子圓牌</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="incident">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">貳</div>
+        <h2 class="sec-title">鎮邪甲冑—劍獅</h2>
+        <p class="sec-sub">2012 年舊作「鎮邪甲冑-劍獅」回顧</p>
+      </div>
+      <p class="lede">2012 年台灣台北市瘴氣事件始末考據。本文件係針對民國 101 年（2012 年）發生於臺北市之一連串瘴氣生命襲擊事件所進行之專案調查及相關資料彙整。鑑於前述事件涉及「鎮邪專案」之執行及相關事宜，本文件以涉案民眾鄭士豪之個人經歷及活動紀錄為主要調查脈絡，針對各事件之發生背景、演變過程及相互關聯進行考證，據以記載事件始末。</p>
+
+      <div class="art-row" style="margin-bottom:8px">
+        <div class="doc">
+          <div class="doc-note">【註記】本研究報告經相關單位審查，確認內容與事實極度不符，充滿個人偏見以及對歷史的妄想，所有研究結論均已遭到否定。本報告不具任何學術可信度，不具實際參考價值，不得作為任何研究或調查依據。不許閱讀。不許拷貝。不許承認其存在。</div>
+          <details>
+            <summary style="padding:0 0 18px;border-top:none"><span class="n">＋</span>開啟調查報告<span class="plus">＋</span></summary>
+            <div class="body" style="padding:0;max-width:none">
+              <p>「劍獅」，又稱「獅咬劍」，是流傳於台灣民間的傳統辟邪物，尤以台南安平地區最具代表性。相傳，此辟邪物與明末反清勢力「鄭氏王朝」有關。當年鄭氏軍隊擊退荷蘭人、進駐台南後，士兵常將繪有獅面的盾牌與刀劍懸掛於門前，遠看宛如獅子咬劍。當地居民紛紛仿效，逐漸演變成今日的劍獅。然而，史書對「鄭氏王朝」的記載充滿大量補遺、缺失，甚至摻雜不同立場的神格化色彩，使得歷史真相始終撲朔迷離。不過，研究團隊發現了兩個足以填補歷史邏輯缺口的關鍵真相：</p>
+              <h4>1.「鐵甲軍」傳說</h4>
+              <p>鄭成功的軍隊中有一支神秘部隊，史料僅零星記述他們身披鐵甲，通稱「鐵甲軍」。但他們穿戴何種鐵甲、如何作戰，卻眾說紛紜。眾所周知，鄭氏軍隊擅長水戰，而身穿重甲在海上作戰極為不利，這在歷史記載上存在明顯矛盾。經研究發現，這批鐵甲軍穿的並非傳統板甲，而是一種針對人類肉體進行「人魂架構重組」的改造。透過某種失傳科技，改造可在瞬間完成，使人體表面形成類似盔甲的硬質外殼，並浮現傳統東南亞鬼神獸面的符號。這支「鐵甲軍」的真正全名，其實是「鎮邪甲冑-劍獅」。</p>
+              <h4>2.「劍獅王朝」</h4>
+              <p>這引出了第二個真相：歷史上，根本沒有「鄭氏王朝」。這其實是讀音誤傳的結果。十七世紀初的台灣充斥各種語言，且普遍識字率不高，許多名詞僅靠聽覺辨認。久而久之，一個錯誤，卻符合後世歷史邏輯的名稱便流傳了下來。事實上，鄭成功所建立的政權，從頭到尾都叫做「劍獅王朝」。</p>
+              <p>研究團隊的成立，始於「江景儀博士」於 1991 年發表的論文《前物質混沌態之非粒子性隨機結構及其現世殘存現象研究——以臺灣民俗「瘴氣」為例》。江博士在文中指出，台灣最有可能觀測到該現象的缺口，位於現今士林的劍潭遺址。在國際投資機構「先鋒創新資本與工程組織」（V.O.I.C.E.）的資金挹注下，團隊正式於劍潭展開開採，並試圖與「瘴氣」接觸。開採過程極為順利，團隊甚至成功與其中一個「瘴氣意識實體」建立聯繫。團隊成員榕迎軒博士將其命名為「JADE」。透過與 JADE 的交流，研究取得突破性進展，團隊遂與原投資機構合組了全新的「瘴氣使用與管制委員會」，共同出資深入研究瘴氣的特性與應用。在隨後十年的研究中，團隊逐步掌握了「瘴氣」的核心特性：</p>
+              <ul>
+                <li><span class="label">萬物之源</span>：瘴氣是天地萬物的殘渣，具備完全的可塑性。只要掌握相應的「瘴氣編碼」，理論上能創造出宇宙間的任何物質。</li>
+                <li><span class="label">意志驅動</span>：瘴氣編碼是一連串明確的架構訊號，這種訊號可源自於「意志」或「生命」。</li>
+                <li><span class="label">增熵趨勢</span>：瘴氣具有永恆的指向性自然反應——將世界回歸為瘴氣的原始面貌，意即它擁有永遠趨向「增熵」的特性。</li>
+                <li><span class="label">亂數本質</span>：瘴氣會反映實體的意志與生命，進而衍生出獨立的意識。但由於其增熵的現象，這種意識更加無序、隨機，同時也極度危險，甚至可視為「邪惡」。</li>
+                <li><span class="label">中間態</span>：人類自古便有運用瘴氣生命的傳統——或是直接與其合作，或是將自身轉化為「半瘴氣、半人」的狀態，這正是「鎮邪甲冑-劍獅」的真面目。</li>
+                <li><span class="label">失落科技</span>：前述「劍獅王朝」促成肉體重組的失傳科技，正是「瘴氣科技」。</li>
+              </ul>
+              <p>然而，接下來的事態發展逐漸脫離原始研究團隊的掌控。V.O.I.C.E. 權力極大，核心成員橫跨全球知名商業組織與各國政府。他們看中瘴氣既能作為終極武器、又能成為未來唯一資源的潛力，瞞著原研究團隊秘密啟動了「魍魎專案」，試圖人為製造大量瘴氣生命，將其道具化與武器化。由於「魍魎專案」的產物極難控制，榕迎軒博士便以此為由，說服 V.O.I.C.E. 批准了另一項反制計畫——「鎮邪專案」。「魍魎專案」因失控風險極高，勢必犧牲無數無辜生命；榕博士希望透過「鎮邪專案」爭取時間，至少建立起足以與之抗衡的力量。「鎮邪專案」的核心目標，便是重現「鎮邪甲冑-劍獅」。重現甲冑的過程艱辛異常，原研究發起人江景儀教授更在實驗中獻身。直到「魍魎專案」最大規模的實驗——「五指巨手」失控，終於導致這一切徹底崩潰。瘴氣生命「五指巨手」是史上最龐大的一次造物，它高約五十至一百公尺，具備無限分裂的能力，瞬間籠罩了四分之一個台北市，數十萬民眾遭瘴氣吞噬同化。就在絕望之際，一名未經登記的劍獅——「鄭士豪」出現了。他繼承了前任劍獅死前保存的鎮邪甲冑編碼，就此成為不受「鎮邪專案」管制的純獨立劍獅，更奇蹟般地以一己之力壓制並消除了史上最巨大的精怪「五指巨手」。事件過後，鄭士豪下落不明，但「魍魎專案」並未停止。V.O.I.C.E. 刻意不斷釋出精怪，藉此測試鄭士豪的能力。直到精怪「大鳶鳥」事件落幕後，鄭士豪與 JADE 直接現身於 V.O.I.C.E. 面前，正式宣告成為獨立勢力，並誓言從根本瓦解粉碎「魍魎專案」。然而，我們心中仍存有諸多未解的疑惑：為何唯獨鄭士豪不會被瘴氣同化？為何 JADE 會對他抱持無條件的信任？JADE 的情感與認知，極可能是「教育」之下的產物。但問題是，在無序的瘴氣之中，究竟是誰教育了她？她的人格又是從何而來？這將是我們研究未來的核心課題。又或者，答案並不在未來。而是在三百年前的過去？</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <details class="media-drawer" data-kind="art">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">ARCHIVE / 02</span>
+            <span class="media-title">舊作檔案與世界觀圖集</span>
+          </span>
+          <span class="media-meta">07 <small>圖</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <div class="media-stream">
+              <figure><img src="assets/art/incident-ccc-cover.webp" alt="鎮邪甲冑-劍獅 CCC 封面" loading="lazy" /><figcaption>CCC 封面</figcaption></figure>
+              <figure><img src="assets/art/incident-cover.png" alt="V.O.I.C.E. 調查報告檔案封面" loading="lazy" /><figcaption>調查報告檔案封面</figcaption></figure>
+              <figure><img src="assets/art/incident-dynasty.jpg" alt="劍獅王朝的戰船與劍獅軍團" loading="lazy" /><figcaption>劍獅王朝</figcaption></figure>
+              <figure><img src="assets/art/incident-voice.jpg" alt="JADE 出席 V.O.I.C.E. 臨時會議" loading="lazy" /><figcaption>JADE 出席 V.O.I.C.E. 臨時會議</figcaption></figure>
+              <figure><img src="assets/art/incident-panel-3.jpg" alt="《鎮邪甲冑－劍獅》內頁・圖三" loading="lazy" /><figcaption>內頁・圖三</figcaption></figure>
+              <figure><img src="assets/art/incident-panel-4.jpg" alt="《鎮邪甲冑－劍獅》內頁・圖四" loading="lazy" /><figcaption>內頁・圖四</figcaption></figure>
+              <figure><img src="assets/art/incident-panel-5.jpg" alt="《鎮邪甲冑－劍獅》內頁・圖伍" loading="lazy" /><figcaption>內頁・圖伍</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="preview">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">參</div>
+        <h2 class="sec-title">卷中選讀</h2>
+        <p class="sec-sub">《劍獅。KOXINGA》序章 · 13 頁</p>
+      </div>
+      <details class="media-drawer" data-kind="reading">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">READING / 03</span>
+            <span class="media-title">序章試閱</span>
+          </span>
+          <span class="media-meta">13 <small>頁</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <p class="media-note">點開後，沿頁面向下依序閱讀。單頁亦可另開原圖觀看。</p>
+            <div class="media-stream">
+        <figure><a href="assets/reading/prologue/01.jpg" target="_blank"><img src="assets/reading/prologue/01.jpg" alt="序章第01頁" loading="lazy" /></a><figcaption>第01頁</figcaption></figure><figure><a href="assets/reading/prologue/02.jpg" target="_blank"><img src="assets/reading/prologue/02.jpg" alt="序章第02頁" loading="lazy" /></a><figcaption>第02頁</figcaption></figure><figure><a href="assets/reading/prologue/03.jpg" target="_blank"><img src="assets/reading/prologue/03.jpg" alt="序章第03頁" loading="lazy" /></a><figcaption>第03頁</figcaption></figure><figure><a href="assets/reading/prologue/04.jpg" target="_blank"><img src="assets/reading/prologue/04.jpg" alt="序章第04頁" loading="lazy" /></a><figcaption>第04頁</figcaption></figure><figure><a href="assets/reading/prologue/05.jpg" target="_blank"><img src="assets/reading/prologue/05.jpg" alt="序章第05頁" loading="lazy" /></a><figcaption>第05頁</figcaption></figure><figure><a href="assets/reading/prologue/06.jpg" target="_blank"><img src="assets/reading/prologue/06.jpg" alt="序章第06頁" loading="lazy" /></a><figcaption>第06頁</figcaption></figure><figure><a href="assets/reading/prologue/07.jpg" target="_blank"><img src="assets/reading/prologue/07.jpg" alt="序章第07頁" loading="lazy" /></a><figcaption>第07頁</figcaption></figure><figure><a href="assets/reading/prologue/08.jpg" target="_blank"><img src="assets/reading/prologue/08.jpg" alt="序章第08頁" loading="lazy" /></a><figcaption>第08頁</figcaption></figure><figure><a href="assets/reading/prologue/09.jpg" target="_blank"><img src="assets/reading/prologue/09.jpg" alt="序章第09頁" loading="lazy" /></a><figcaption>第09頁</figcaption></figure><figure><a href="assets/reading/prologue/10.jpg" target="_blank"><img src="assets/reading/prologue/10.jpg" alt="序章第10頁" loading="lazy" /></a><figcaption>第10頁</figcaption></figure><figure><a href="assets/reading/prologue/11.jpg" target="_blank"><img src="assets/reading/prologue/11.jpg" alt="序章第11頁" loading="lazy" /></a><figcaption>第11頁</figcaption></figure><figure><a href="assets/reading/prologue/12.jpg" target="_blank"><img src="assets/reading/prologue/12.jpg" alt="序章第12頁" loading="lazy" /></a><figcaption>第12頁</figcaption></figure><figure><a href="assets/reading/prologue/13.jpg" target="_blank"><img src="assets/reading/prologue/13.jpg" alt="序章第13頁" loading="lazy" /></a><figcaption>第13頁</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="media-drawer" data-kind="reading">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">SUPPLEMENT / 04</span>
+            <span class="media-title">單行本附錄・東寧志異</span>
+          </span>
+          <span class="media-meta">02 <small>頁</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <div class="media-stream">
+              <figure><a href="assets/reading/archive-2.jpg" target="_blank"><img src="assets/reading/archive-2.jpg" alt="卷二・蹤跡考" loading="lazy" /></a><figcaption>卷二・██蹤跡考</figcaption></figure>
+              <figure><a href="assets/reading/archive-3.jpg" target="_blank"><img src="assets/reading/archive-3.jpg" alt="卷三・臺灣異氣考" loading="lazy" /></a><figcaption>卷三・臺灣██異氣考</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="armor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">肆</div>
+        <h2 class="sec-title">回說劍獅十年史</h2>
+        <p class="sec-sub">【創作秘辛】在《劍獅》之前</p>
+      </div>
+      <div class="art-row" style="margin-bottom:8px">
+        <details>
+          <summary><span class="n">01</span>源頭：平鎮巷弄裡的紅色磁磚與八卦鏡<span class="plus">＋</span></summary>
+          <div class="body">什麼是「劍獅」？在聊《鎮邪甲冑-劍獅》之前，我想先從這部作品的「源頭」講起——真的是非常、非常早期的源頭。我還記得那個畫面：桃園市平鎮區民族路上的「今人書局」旁，有一條小巷子。少年時期的我，常常騎著腳踏車在平鎮與中壢的巷弄間穿梭。某天，我轉進那條巷子，盡頭是一個 T 字路口，正對著路口的，是一棟貼著紅色磁磚的典型台灣民房。就在那棟房子的鐵捲門上方、佈滿水漬的紅磁磚牆面上，掛著一面小鏡子，鏡框上裝飾著一隻「咬著一把劍的獅子」。這其實是台灣民間各種辟邪文化相互融合後的產物。但後來我真的跑去台南安平做田野調查時才發現，無論最初的起源為何，這些傳統早已在漫長的歲月中相互交融。就如同台灣這片土地上的其他一切事物一樣。而巷弄裡的那面八卦鏡，就這樣成了我生涯代表作《鎮邪甲冑-劍獅》最初的起點。那時的我，還是個滿腦子看到任何事物，都會先想著「這畫成漫畫會不會很有趣？」的少年。這個在台灣街頭似乎隨處可見的「咬劍獅子」，瞬間成了我眼中極具潛力的帥氣符號。</div>
+        </details>
+        <details>
+          <summary><span class="n">02</span>考據：圖書館裡的祥獅信仰<span class="plus">＋</span></summary>
+          <div class="body">大學畢業那年，我開始瘋狂投稿各種漫畫新人獎。當時正好趕上政府第一次推動大規模的漫畫補助，整個環境充滿了機會。但那還是一個所有資料都得跑圖書館查詢的年代。因為我家離中壢的中央大學很近，那時的我沒事就往央大圖書館跑。也是在那些書堆裡，我第一次確切知道「劍獅」原來是台南安平的特有產物，並順道翻閱了大量關於民俗辟邪物、祥獅信仰的起源與演變。書中是這麼形容的：「雄獅咬劍，凶上加凶。」「所以劍咬獅只能對外，不能朝內，任何來犯者都將飛灰湮滅。」哇，這設定簡直帥呆了。就這樣，我開始構思整個劍獅宇宙的起點之作——短篇《鎮邪》。</div>
+        </details>
+        <details>
+          <summary><span class="n">03</span>世界觀：《鬼神捕快》— 戰敗的蚩尤，與「人造救世主」<span class="plus">＋</span></summary>
+          <div class="body">在聊《鎮邪》之前，必須先提到另一部作品。我人生第一次獲得漫畫新人獎是在大四那年，當時我用課餘時間畫了一篇三十頁的短篇《鬼神捕快》。它講述的是一個「人妖大戰」早已結束的時代。當年戰敗的妖怪首領「天津東」，在人類政府的監督下，負責管束並引導四散的妖怪們在新時代安分生活。「戰爭的時候也好，和平的時代也罷，我的目標始終只有一個——讓所有妖怪過著幸福快樂的日子。」於是，這位昔日的妖怪首領帶著當年的部將與投降的部下們，組成了維護治安的「鬼神捕快」。那場上古大戰在故事中稱為「逐鹿之戰」，而天津東過去的名字，叫做「蚩尤」。《鬼神捕快》寫的是「妖怪方」的故事；但當時我也同時在思考：「那『人類方』呢？」在我的構想中，人類之所以能贏得最後的勝利，是因為人類是一種不按常理出牌的種族。為了勝利，人類願意付出許多妖怪連想都不敢想的代價。一群全世界最有權勢的人類，在暗中組成了一個影子議會。他們秘密挑選並培養了一位「王」，在不讓他察覺的情況下，從小為他安排最好的運氣、最好的教育、最好的夥伴、最好的妻子，以及最強的武器。從始至終，他們讓整個世界、甚至讓這位「王」本人都深信不疑：這一切都是「命運」的安排，是上天賜予人類的救世主，而非人為操縱的棋局。最後，議會甚至算計好讓這位「王」在戰爭尾聲英勇犧牲。這位被操弄了一生的「王」，名叫「公孫軒轅」；而那個在幕後操盤的影子組織，便自名為「軒轅議會」。</div>
+        </details>
+        <details>
+          <summary><span class="n">04</span>故事：《鎮邪》——在失去之後，選擇挺身而出的她<span class="plus">＋</span></summary>
+          <div class="body">上述龐大的黑幕設定，其實是短篇《鎮邪》的底層世界觀，但在當年的短篇正文中，我並沒有直接揭露這些真相。因為《鎮邪》的敘事視角，是放在這場「人造命運」中，那個被安排給軒轅的「最好的妻子」身上。她叫「西陵子箏」。她的家族在戰前便是人類的名門世家，她與公孫軒轅的相戀，非常「巧合」地讓最強大的「西陵家族」成為了軒轅討伐妖族軍團最堅實的後盾。戰爭結束了，她的丈夫為了人類英勇戰死。然而，公孫軒轅生前從未想過要當人類的皇帝；他真正渴望的，是在戰後建立一個由百姓共同組成的統治團體——一個「議會」。後人為了紀念他，便將這個即將成立的新政權命名為「軒轅議會」。《鎮邪》的故事，就發生在第一屆軒轅議會即將舉行選舉的前夕。西陵子箏所代表的西陵家握有舉足輕重的影響力，但西陵子箏毫無政治野心，她只想安靜地祭拜亡夫。就在這時，她遇見了「江景儀」——一名隸屬於「軒轅靈前禁衛軍」的成員。這支在戰爭末期成立的部隊，專門負責追殺妖怪殘兵。世人稱這群冷酷的處刑者為——「鎮邪」。江景儀表面上是被派來保護西陵子箏的護衛，實則是政敵安插進西陵府的刺客。他之所以被迫接下這樁骯髒的暗殺任務，是因為他有一個致命的弱點：身為人類的他，卻有一個「半人半妖」的兒子。有心人士正是抓住了這點，以此要脅江景儀就範。無路可退的江景儀最終動了手，卻被西陵子箏憑藉著過人的智慧與勇氣反制。在被幕後黑手滅口之前，絕望的江景儀對著西陵子箏留下了最後的控訴：「妳有溫暖的家，妳有溫暖的床。」「什麼都沒失去的妳，知道什麼叫做傷天害理？」西陵子箏怎麼會沒有失去呢？她失去了摯愛的丈夫。只可惜在這個殘酷的世道裡，人光是看著自己失去的東西，就已經筋疲力盡了。經歷了這場刺殺，西陵子箏終於看清了政局背後的暗潮洶湧。她明白，若要揭穿陰謀，並確保「軒轅議會」能真正按照丈夫的遺願成為和平的象徵，唯一的辦法，就是不再退縮。西陵子箏決定親自站出來參選，最終，她成為了首任軒轅議會主席。短篇《鎮邪》的故事便在此畫下句點。</div>
+        </details>
+      </div>
+      <details class="media-drawer" data-kind="art">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">PROCESS / 05</span>
+            <span class="media-title">創作歷程圖集</span>
+          </span>
+          <span class="media-meta">04 <small>圖</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <div class="media-stream">
+              <figure><img src="assets/art/tianjindong.jpg" alt="天津東" loading="lazy" /><figcaption>天津東</figcaption></figure>
+              <figure><img src="assets/art/happy-days.jpg" alt="天津東所追求的幸福快樂的日子" loading="lazy" /><figcaption>「幸福快樂的日子」</figcaption></figure>
+              <figure><img src="assets/art/xiling-zizheng-panel.jpg" alt="西陵子箏" loading="lazy" /><figcaption>西陵子箏</figcaption></figure>
+              <figure><img src="assets/art/harm-dialogue.jpg" alt="短篇《鎮邪》內頁" loading="lazy" /><figcaption>短篇《鎮邪》內頁</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+      <p class="lede" style="margin-top:32px;font-family:var(--serif);letter-spacing:.12em">五、待續……</p>
+    </div>
+  </section>
+
+  <section id="bonus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">BONUS</div>
+        <h2 class="sec-title">劍獅學園　聖誕特別篇</h2>
+        <p class="sec-sub">獻給看到這邊的你</p>
+      </div>
+      <p class="lede">起源自某年的愚人節，由於反應良好，在鎮邪甲冑-劍獅連載期間繪製了三篇與本篇劇情無關的特別篇，還請抱持著與本篇不同的輕鬆愉快心情觀賞。</p>
+      <details class="media-drawer" data-kind="reading">
+        <summary class="media-banner">
+          <span class="media-copy">
+            <span class="media-kicker">BONUS / 06</span>
+            <span class="media-title">聖誕特別篇</span>
+          </span>
+          <span class="media-meta">20 <small>頁</small></span>
+          <span class="plus" aria-hidden="true">＋</span>
+        </summary>
+        <div class="media-content">
+          <div class="media-inner">
+            <p class="media-note">輕鬆愉快地向下一路展開。各頁可另開原圖細看。</p>
+            <div class="media-stream">
+        <figure><a href="assets/reading/christmas/01.jpg" target="_blank"><img src="assets/reading/christmas/01.jpg" alt="特別篇第01頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/02.jpg" target="_blank"><img src="assets/reading/christmas/02.jpg" alt="特別篇第02頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/03.jpg" target="_blank"><img src="assets/reading/christmas/03.jpg" alt="特別篇第03頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/04.jpg" target="_blank"><img src="assets/reading/christmas/04.jpg" alt="特別篇第04頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/05.jpg" target="_blank"><img src="assets/reading/christmas/05.jpg" alt="特別篇第05頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/08.jpg" target="_blank"><img src="assets/reading/christmas/08.jpg" alt="特別篇第08頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/09.jpg" target="_blank"><img src="assets/reading/christmas/09.jpg" alt="特別篇第09頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/10.jpg" target="_blank"><img src="assets/reading/christmas/10.jpg" alt="特別篇第10頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/11.jpg" target="_blank"><img src="assets/reading/christmas/11.jpg" alt="特別篇第11頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/13.jpg" target="_blank"><img src="assets/reading/christmas/13.jpg" alt="特別篇第13頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/14.jpg" target="_blank"><img src="assets/reading/christmas/14.jpg" alt="特別篇第14頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/15.jpg" target="_blank"><img src="assets/reading/christmas/15.jpg" alt="特別篇第15頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/16.jpg" target="_blank"><img src="assets/reading/christmas/16.jpg" alt="特別篇第16頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/17.jpg" target="_blank"><img src="assets/reading/christmas/17.jpg" alt="特別篇第17頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/18.jpg" target="_blank"><img src="assets/reading/christmas/18.jpg" alt="特別篇第18頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/19.jpg" target="_blank"><img src="assets/reading/christmas/19.jpg" alt="特別篇第19頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/20.jpg" target="_blank"><img src="assets/reading/christmas/20.jpg" alt="特別篇第20頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/21.jpg" target="_blank"><img src="assets/reading/christmas/21.jpg" alt="特別篇第21頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/22.jpg" target="_blank"><img src="assets/reading/christmas/22.jpg" alt="特別篇第22頁" loading="lazy" /></a></figure><figure><a href="assets/reading/christmas/23.jpg" target="_blank"><img src="assets/reading/christmas/23.jpg" alt="特別篇第23頁" loading="lazy" /></a></figure>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-index">伍</div>
+        <h2 class="sec-title">刊行告示</h2>
+      </div>
+      <div class="book-card">
+        <div class="book-meta">
+          <div class="vol">卷之一</div>
+          <h3>錯誤的神話</h3>
+          <p>收錄序章〈KOXINGA〉、第一回〈台灣〉與卷末附錄《東寧志異》。</p>
+          <div class="book-date">上市日期：<b>2026 / 12 / 09</b></div>
+        </div>
+        <a class="buy-btn" href="https://www.future-digi.com/index.php?route=product/product&product_id=963" target="_blank" rel="noopener">前往購買</a>
+      </div>
+      <div class="socials" style="margin-top:34px">
+        <a href="https://www.threads.com/@comicbarz" target="_blank" rel="noopener">Threads @comicbarz</a>
+        <a href="https://www.instagram.com/comicbarz/" target="_blank" rel="noopener">Instagram @comicbarz</a>
+        <a href="https://www.facebook.com/COMICBARZ" target="_blank" rel="noopener">Facebook COMICBARZ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="back-top" href="#top">回到頂端 ↑</a><br />
+    劍獅。KOXINGA　·　BARZ
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const themeButton = document.querySelector(".theme-toggle");
+    const themeLabel = themeButton.querySelector(".theme-label");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const applyTheme = (theme, persist) => {
+      const isDark = theme !== "light";
+      root.dataset.theme = isDark ? "dark" : "light";
+      themeLabel.textContent = isDark ? "淺色" : "深色";
+      themeButton.setAttribute("aria-label", isDark ? "切換至淺色模式" : "切換至深色模式");
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.title = isDark ? "切換至淺色模式" : "切換至深色模式";
+      if (persist) {
+        try { localStorage.setItem("koxinga-theme", root.dataset.theme); } catch (_) {}
+      }
+    };
+
+    applyTheme(root.dataset.theme, false);
+    themeButton.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+      const changeTheme = () => applyTheme(nextTheme, true);
+
+      if (!document.startViewTransition || reducedMotion.matches) {
+        changeTheme();
+        return;
+      }
+
+      const rect = themeButton.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const transition = document.startViewTransition(changeTheme);
+
+      transition.ready.then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 720,
+            easing: "cubic-bezier(.22,1,.36,1)",
+            fill: "both",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      }).catch(() => {});
+    });
+
+    const drawerControllers = new Map();
+    const motionDuration = reducedMotion.matches ? 0 : 800;
+
+    document.querySelectorAll("details").forEach((details) => {
+      const summary = details.querySelector(":scope > summary");
+      if (!summary) return;
+
+      if (!details.classList.contains("media-drawer")) {
+        const body = details.querySelector(":scope > .body");
+        if (body) {
+          const reveal = document.createElement("div");
+          const inner = document.createElement("div");
+          reveal.className = "detail-reveal";
+          inner.className = "detail-reveal-inner";
+          details.insertBefore(reveal, body);
+          reveal.appendChild(inner);
+          inner.appendChild(body);
+        }
+      }
+
+      let closeTimer = 0;
+      const open = () => {
+        window.clearTimeout(closeTimer);
+        if (!details.open) details.open = true;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => details.classList.add("is-open"));
+        });
+      };
+      const close = () => {
+        details.classList.remove("is-open");
+        if (reducedMotion.matches) {
+          details.open = false;
+          return;
+        }
+        closeTimer = window.setTimeout(() => {
+          details.open = false;
+        }, motionDuration);
+      };
+      const toggle = () => {
+        if (details.open && details.classList.contains("is-open")) close();
+        else open();
+      };
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        toggle();
+      });
+
+      if (details.open) details.classList.add("is-open");
+      drawerControllers.set(details, { open, close, toggle });
+    });
+
+    const previewLink = document.querySelector("[data-open-preview]");
+    const previewDrawer = document.querySelector("#preview .media-drawer");
+    previewLink?.addEventListener("click", (event) => {
+      event.preventDefault();
+      previewDrawer?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+      window.setTimeout(() => drawerControllers.get(previewDrawer)?.open(), reducedMotion.matches ? 0 : 360);
+    });
+
+    const hero = document.querySelector(".hero");
+    const hotspots = [...document.querySelectorAll(".body-hotspot")];
+    const follower = document.querySelector(".part-follower");
+    const followerIndex = follower.querySelector("small");
+    const followerName = follower.querySelector("strong");
+    const followerNote = follower.querySelector("em");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const IMAGE_WIDTH = 2048;
+    const IMAGE_HEIGHT = 859;
+    const revealButton = document.querySelector(".reveal-toggle");
+    const revealLabel = revealButton.querySelector(".reveal-label");
+    const eyeLightsRoot = document.querySelector(".eye-lights");
+    const eyeLights = [...document.querySelectorAll(".eye-aura")];
+    const heroExplore = document.querySelector(".hero-explore");
+    const defaultExploreText = heroExplore?.textContent || "";
+    let revealArmed = false;
+    let revealStarted = false;
+    let revealTimer = 0;
+    let eyeTimer = 0;
+    let resealTimer = 0;
+
+    const clearRevealTimers = () => {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(eyeTimer);
+      window.clearTimeout(resealTimer);
+    };
+
+    const setRevealButton = (active) => {
+      revealButton.setAttribute("aria-pressed", String(active));
+      revealLabel.textContent = active ? "封印" : "解符";
+      revealButton.setAttribute("aria-label", active ? "重新封印黄符" : "开启解符互动");
+    };
+
+    const imagePlacement = () => {
+      const rect = hero.getBoundingClientRect();
+      const scale = Math.max(rect.width / IMAGE_WIDTH, rect.height / IMAGE_HEIGHT);
+      const drawnWidth = IMAGE_WIDTH * scale;
+      const drawnHeight = IMAGE_HEIGHT * scale;
+      return {
+        rect,
+        scale,
+        drawnWidth,
+        drawnHeight,
+        offsetX: (rect.width - drawnWidth) / 2,
+        offsetY: (rect.height - drawnHeight) / 2,
+      };
+    };
+
+    const layoutHotspots = () => {
+      const { rect, scale, drawnWidth, drawnHeight, offsetX, offsetY } = imagePlacement();
+
+      eyeLights.forEach((eye) => {
+        const left = offsetX + Number(eye.dataset.eyeX) * drawnWidth;
+        const top = offsetY + Number(eye.dataset.eyeY) * drawnHeight;
+        eye.style.left = `${left}px`;
+        eye.style.top = `${top}px`;
+        eye.style.width = `${Math.max(44, 38 * scale)}px`;
+        eye.style.height = `${Math.max(44, 38 * scale)}px`;
+        if (eye === eyeLights[0]) {
+          eyeLightsRoot.style.setProperty("--eye-left", `${left}px`);
+          eyeLightsRoot.style.setProperty("--eye-y", `${top}px`);
+        }
+        if (eye === eyeLights[1]) eyeLightsRoot.style.setProperty("--eye-right", `${left}px`);
+      });
+
+      if (!finePointer.matches) return;
+
+      hotspots.forEach((hotspot) => {
+        const x = offsetX + Number(hotspot.dataset.imgX) * drawnWidth;
+        const y = offsetY + Number(hotspot.dataset.imgY) * drawnHeight;
+        hotspot.style.left = `${x}px`;
+        hotspot.style.top = `${y}px`;
+      });
+    };
+
+    const placeFollower = (hotspot, clientX, clientY) => {
+      const heroRect = hero.getBoundingClientRect();
+      const hotspotRect = hotspot.getBoundingClientRect();
+      const pointerX = Number.isFinite(clientX) ? clientX : hotspotRect.left + hotspotRect.width / 2;
+      const pointerY = Number.isFinite(clientY) ? clientY : hotspotRect.top + hotspotRect.height / 2;
+      let x = pointerX - heroRect.left + 22;
+      let y = pointerY - heroRect.top - 22;
+      if (x > heroRect.width - 238) x = pointerX - heroRect.left - 238;
+      x = Math.max(16, x);
+      y = Math.min(Math.max(16, y), heroRect.height - 116);
+      follower.style.setProperty("--fx", `${x}px`);
+      follower.style.setProperty("--fy", `${y}px`);
+    };
+
+    const showPart = (hotspot, clientX, clientY) => {
+      followerIndex.textContent = `部位 ${hotspot.dataset.index}`;
+      followerName.textContent = hotspot.dataset.name;
+      followerNote.textContent = hotspot.dataset.note;
+      placeFollower(hotspot, clientX, clientY);
+      follower.classList.add("is-visible");
+      hero.classList.add("is-part-active");
+    };
+
+    const hidePart = () => {
+      follower.classList.remove("is-visible");
+      hero.classList.remove("is-part-active");
+      hero.style.setProperty("--tilt-x", "0px");
+      hero.style.setProperty("--tilt-y", "0px");
+    };
+
+    hotspots.forEach((hotspot) => {
+      hotspot.addEventListener("pointerenter", (event) => showPart(hotspot, event.clientX, event.clientY));
+      hotspot.addEventListener("pointermove", (event) => placeFollower(hotspot, event.clientX, event.clientY));
+      hotspot.addEventListener("pointerleave", hidePart);
+      hotspot.addEventListener("focus", () => showPart(hotspot));
+      hotspot.addEventListener("blur", hidePart);
+    });
+
+    const addRevealSpark = (x, y) => {
+      const spark = document.createElement("span");
+      spark.className = "reveal-spark";
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      hero.appendChild(spark);
+      spark.addEventListener("animationend", () => spark.remove(), { once: true });
+      window.setTimeout(() => spark.remove(), 1450);
+    };
+
+    const startReveal = (clientX, clientY) => {
+      if (hero.classList.contains("is-revealing") || hero.classList.contains("is-revealed")) return;
+      clearRevealTimers();
+      const { rect } = imagePlacement();
+      const x = Math.min(Math.max(Number.isFinite(clientX) ? clientX - rect.left : rect.width / 2, 0), rect.width);
+      const y = Math.min(Math.max(Number.isFinite(clientY) ? clientY - rect.top : rect.height * .28, 0), rect.height);
+      const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) + 36;
+
+      revealArmed = true;
+      revealStarted = true;
+      setRevealButton(true);
+      hero.classList.remove("is-resealing", "is-revealed");
+      hero.classList.add("is-revealing", "is-reveal-mode");
+      hero.style.setProperty("--reveal-x", `${x}px`);
+      hero.style.setProperty("--reveal-y", `${y}px`);
+      hero.style.setProperty("--reveal-radius", "0px");
+      addRevealSpark(x, y);
+      if (heroExplore) heroExplore.textContent = "封印鬆動 · 金瞳甦醒";
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => hero.style.setProperty("--reveal-radius", `${radius}px`));
+      });
+
+      const motion = reducedMotion.matches ? 0 : 1500;
+      eyeTimer = window.setTimeout(() => hero.classList.add("is-eyes-lit"), reducedMotion.matches ? 0 : 420);
+      revealTimer = window.setTimeout(() => {
+        hero.classList.remove("is-revealing");
+        hero.classList.add("is-revealed");
+        revealStarted = true;
+        if (heroExplore) heroExplore.textContent = "金瞳已開 · 點擊右下重新封印";
+      }, motion);
+    };
+
+    const reseal = () => {
+      clearRevealTimers();
+      revealArmed = false;
+      revealStarted = false;
+      setRevealButton(false);
+      hero.classList.remove("is-eyes-lit", "is-revealing", "is-revealed", "is-reveal-mode");
+      hero.classList.add("is-resealing");
+      hero.style.setProperty("--reveal-radius", "0px");
+      if (heroExplore) heroExplore.textContent = defaultExploreText;
+      resealTimer = window.setTimeout(() => {
+        hero.classList.remove("is-resealing");
+        hero.style.removeProperty("--reveal-x");
+        hero.style.removeProperty("--reveal-y");
+      }, reducedMotion.matches ? 0 : 960);
+    };
+
+    revealButton.addEventListener("click", () => {
+      if (revealArmed) {
+        if (revealStarted) reseal();
+        else {
+          revealArmed = false;
+          setRevealButton(false);
+          hero.classList.remove("is-reveal-mode");
+          if (heroExplore) heroExplore.textContent = defaultExploreText;
+        }
+        return;
+      }
+
+      revealArmed = true;
+      setRevealButton(true);
+      hero.classList.add("is-reveal-mode");
+      revealButton.classList.remove("is-guided");
+      void revealButton.offsetWidth;
+      revealButton.classList.add("is-guided");
+      if (heroExplore) heroExplore.textContent = finePointer.matches ? "將游標移入上方黃符" : "正在解開封印";
+      if (!finePointer.matches) startReveal(innerWidth / 2, innerHeight * .28);
+    });
+
+    hero.addEventListener("pointermove", (event) => {
+      if (reducedMotion.matches || !finePointer.matches) return;
+      const rect = hero.getBoundingClientRect();
+      const nx = event.clientX / rect.width - .5;
+      const ny = event.clientY / rect.height - .5;
+      hero.style.setProperty("--tilt-x", `${(nx * 7).toFixed(2)}px`);
+      hero.style.setProperty("--tilt-y", `${(ny * 5).toFixed(2)}px`);
+
+      if (revealArmed && !revealStarted && event.clientY - rect.top < rect.height * .56) {
+        startReveal(event.clientX, event.clientY);
+      }
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", hidePart);
+    new ResizeObserver(layoutHotspots).observe(hero);
+    finePointer.addEventListener?.("change", layoutHotspots);
+    reducedMotion.addEventListener?.("change", layoutHotspots);
+    layoutHotspots();
+
+    let visibilityFrame = 0;
+    const updateRevealButtonVisibility = () => {
+      if (visibilityFrame) return;
+      visibilityFrame = requestAnimationFrame(() => {
+        visibilityFrame = 0;
+        revealButton.classList.toggle("is-out", hero.getBoundingClientRect().bottom < 88);
+      });
+    };
+    window.addEventListener("scroll", updateRevealButtonVisibility, { passive: true });
+    window.addEventListener("resize", updateRevealButtonVisibility, { passive: true });
+    updateRevealButtonVisibility();
+  })();
+</script>
+
+</body>
+</html>
